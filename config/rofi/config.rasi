@@ -1,0 +1,8 @@
+configuration {
+    modi: "drun";
+    display-drun: "IKAROS // ONLINE";
+    show-icons: true;
+    drun-display-format: "{name}";
+}
+
+@theme "~/.config/rofi/launcher.rasi"

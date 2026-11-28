@@ -1,0 +1,58 @@
+[global]
+    monitor = 0
+    follow = mouse
+
+    width = 340
+    height = 120
+    origin = top-center
+    offset = 0x36
+
+    notification_limit = 5
+
+    padding = 10
+    horizontal_padding = 12
+    frame_width = 2
+
+    separator_height = 1
+
+    font = Sans 10
+
+    corner_radius = 10
+
+    # On Wayland, transparency must be specified with an alpha channel in the
+    # colors below; this setting only affects X11.
+    transparency = 0
+
+    icon_position = left
+    max_icon_size = 32
+
+    markup = full
+    format = "<b>%s</b>\n%b"
+
+    sort = yes
+    idle_threshold = 120
+
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+
+[urgency_low]
+    background = "#0c0f12d1"
+    foreground = "#d8dee9"
+    frame_color = "#105762ad"
+    timeout = 4
+
+
+[urgency_normal]
+    background = "#0c0f12d1"
+    foreground = "#eceff4"
+    frame_color = "#105762ad"
+    timeout = 6
+
+
+[urgency_critical]
+    background = "#0c0f12d1"
+    foreground = "#ffffff"
+    frame_color = "#105762ad"
+    timeout = 0

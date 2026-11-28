@@ -53,6 +53,8 @@ backup_and_copy() {
 backup_and_copy "$root/config/hypr" "$HOME/.config/hypr"
 backup_and_copy "$root/config/waybar" "$HOME/.config/waybar"
 backup_and_copy "$root/config/quickshell" "$HOME/.config/quickshell"
+backup_and_copy "$root/config/dunst" "$HOME/.config/dunst"
+backup_and_copy "$root/config/rofi" "$HOME/.config/rofi"
 backup_and_copy "$root/config/gtk-3.0" "$HOME/.config/gtk-3.0"
 backup_and_copy "$root/config/gtk-4.0" "$HOME/.config/gtk-4.0"
 backup_and_copy "$root/themes/Stylish-Nord-Navy" "$HOME/.themes/Stylish-Nord-Navy"

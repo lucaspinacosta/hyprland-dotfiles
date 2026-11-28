@@ -19,6 +19,7 @@ visual assets, GTK theme, icons, cursor theme, and tmux plugins.
 - Hyprland configuration managed by `hyprmod`
 - Waybar modules and scripts
 - Ikaros Quickshell dashboard, wallpaper, and lock-screen owl asset
+- Dunst notification styling and Rofi application launcher styling
 - GTK 3/4 visual settings; personal bookmarks and saved server connections are deliberately excluded
 - `Stylish-Nord-Navy`, `Fluent-green`, `Fluent-green-dark`, and `Nordzy-cursors`
 - tmux config and TPM-managed plugins
