@@ -73,11 +73,19 @@ sed -i "s|__HOME__|$HOME|g" \
 sed -i "s|__HOME__|$HOME|g" "$HOME/.config/hypr/autostart.lua"
 ln -sfn "$HOME/.config/tmux/tmux.conf" "$HOME/.tmux.conf"
 
-if [[ ! -d $HOME/.config/tmux/plugins/tpm/.git ]]; then
-  git clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
+tpm_dir="$HOME/.config/tmux/plugins/tpm"
+if [[ ! -e $tpm_dir ]]; then
+  git clone https://github.com/tmux-plugins/tpm "$tpm_dir"
+elif [[ ! -d $tpm_dir/.git ]]; then
+  echo "TMUX Plugin Manager already exists at $tpm_dir; leaving it unchanged." >&2
 fi
-"$HOME/.config/tmux/plugins/tpm/bin/install_plugins" || \
-  echo 'TMUX plugins were not installed automatically; start tmux and press prefix + I.' >&2
+
+if [[ -x $tpm_dir/bin/install_plugins ]]; then
+  "$tpm_dir/bin/install_plugins" || \
+    echo 'TMUX plugins were not installed automatically; start tmux and press prefix + I.' >&2
+else
+  echo "TMUX plugins were not installed because $tpm_dir/bin/install_plugins is unavailable." >&2
+fi
 
 echo "Installed. Existing files, if any, were saved under: $backup_root"
 echo 'Review config/hypr/monitors.lua, hyprland-gui.lua, keybinds.lua, and power-display-profile.sh for this laptop hardware.'
