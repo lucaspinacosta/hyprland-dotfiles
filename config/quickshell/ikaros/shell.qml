@@ -76,7 +76,7 @@ ShellRoot {
         ColumnLayout {
             id: desktopColumn; anchors.fill: parent; spacing: 12
             Card {
-                heading: "IKAROS // DESKTOP"
+                heading: "__HOSTNAME__ // DESKTOP"
                 LabelText { text: Qt.formatDateTime(clock.date,"HH:mm:ss"); font.pixelSize: 48; font.bold: true }
                 LabelText { text: Qt.formatDateTime(clock.date,"dddd, dd MMMM yyyy"); color: "#d94df5" }
                 LabelText { text: root.weather }
@@ -110,7 +110,7 @@ ShellRoot {
                 ColumnLayout {
                     width: dashboardScroll.availableWidth; spacing: 10
                     RowLayout {
-                        LabelText { text: "IKAROS // CONTROL CENTER"; color: "#26d9f5"; font.bold: true }
+                        LabelText { text: "__HOSTNAME__ // CONTROL CENTER"; color: "#26d9f5"; font.bold: true }
                         // Button { text: "×"; onClicked: root.dashboardVisible = false }
                     }
                     Card {
@@ -131,7 +131,7 @@ ShellRoot {
                         LabelText { text: root.weather }
                     }
                     Card {
-                        heading: "IKAROS COMPANION / POWER"
+                        heading: "__HOSTNAME__ COMPANION / POWER"
                         Image { Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 96; Layout.preferredHeight: 96; fillMode: Image.PreserveAspectFit; source: "file://"+root.home+"/.local/share/ikaros/owl.png" }
                         LabelText { text: "Power profile: " + root.value("tlp") }
                         RowLayout {

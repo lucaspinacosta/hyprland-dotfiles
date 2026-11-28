@@ -30,7 +30,7 @@ hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("slack"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("dolphin"))
 
 -- WhatsApp Desktop (Flatpak)
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("flatpak run io.github.mimbrero.WhatsAppDesktop"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("whatsapp-linux-desktop"))
 
 ---------------------------
 ---- WINDOW MANAGEMENT ----

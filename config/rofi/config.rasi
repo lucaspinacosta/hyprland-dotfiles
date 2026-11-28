@@ -1,6 +1,6 @@
 configuration {
     modi: "drun";
-    display-drun: "IKAROS // ONLINE";
+    display-drun: "__HOSTNAME__ // ONLINE";
     show-icons: true;
     drun-display-format: "{name}";
 }

@@ -3,10 +3,12 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 backup_root="$HOME/.local/share/hyprland-dotfiles-backups/$(date +%Y%m%d-%H%M%S)"
+hostname=$(< /etc/hostname)
+hostname_escaped=$(printf '%s' "$hostname" | sed 's/[&|\\]/\\&/g')
 packages=(
   hyprland waybar quickshell
   hyprpaper hypridle hyprlock
-  dunst rofi kitty tmux fish dolphin
+  dunst rofi kitty tmux fish dolphin neovim btop
   networkmanager network-manager-applet blueman bluez-utils
   polkit-kde-agent brightnessctl upower
   pipewire pipewire-pulse wireplumber libpulse
@@ -55,6 +57,9 @@ backup_and_copy "$root/config/waybar" "$HOME/.config/waybar"
 backup_and_copy "$root/config/quickshell" "$HOME/.config/quickshell"
 backup_and_copy "$root/config/dunst" "$HOME/.config/dunst"
 backup_and_copy "$root/config/rofi" "$HOME/.config/rofi"
+backup_and_copy "$root/config/kitty" "$HOME/.config/kitty"
+backup_and_copy "$root/config/nvim" "$HOME/.config/nvim"
+backup_and_copy "$root/config/btop" "$HOME/.config/btop"
 backup_and_copy "$root/config/gtk-3.0" "$HOME/.config/gtk-3.0"
 backup_and_copy "$root/config/gtk-4.0" "$HOME/.config/gtk-4.0"
 backup_and_copy "$root/themes/Stylish-Nord-Navy" "$HOME/.themes/Stylish-Nord-Navy"
@@ -64,11 +69,16 @@ backup_and_copy "$root/icons/Nordzy-cursors" "$HOME/.icons/Nordzy-cursors"
 backup_and_copy "$root/assets/wallpaper.jpg" "$HOME/.local/share/ikaros/wallpaper.jpg"
 backup_and_copy "$root/assets/owl.png" "$HOME/.local/share/ikaros/owl.png"
 backup_and_copy "$root/tmux.conf" "$HOME/.config/tmux/tmux.conf"
+backup_and_copy "$root/config/tmux-powerline" "$HOME/.config/tmux-powerline"
 
 # Hyprpaper and Hyprlock need literal paths; resolve portable template tokens now.
 sed -i "s|__HOME__|$HOME|g" \
   "$HOME/.config/hypr/hyprpaper.conf" \
   "$HOME/.config/hypr/hyprlock.conf"
+sed -i "s|__HOSTNAME__|$hostname_escaped|g" \
+  "$HOME/.config/hypr/hyprlock.conf" \
+  "$HOME/.config/rofi/config.rasi" \
+  "$HOME/.config/quickshell/ikaros/shell.qml"
 # HyprMod's Lua command strings also receive a literal path.
 sed -i "s|__HOME__|$HOME|g" "$HOME/.config/hypr/autostart.lua"
 ln -sfn "$HOME/.config/tmux/tmux.conf" "$HOME/.tmux.conf"

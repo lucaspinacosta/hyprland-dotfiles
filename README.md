@@ -1,6 +1,6 @@
 # Ikaros Hyprland dotfiles
 
-An Arch Linux snapshot of this Hyprland, Waybar, GTK theme, tmux, and Quickshell setup.
+An Arch Linux snapshot of this Hyprland, Waybar, GTK theme, Kitty, Neovim, Btop, tmux, and Quickshell setup.
 
 ## Install
 
@@ -20,9 +20,11 @@ visual assets, GTK theme, icons, cursor theme, and tmux plugins.
 - Waybar modules and scripts
 - Ikaros Quickshell dashboard, wallpaper, and lock-screen owl asset
 - Dunst notification styling and Rofi application launcher styling
+- Kitty with the transparent Nebula palette and Fish as its default shell
+- LazyVim/Neovim and Btop with matching Nebula themes
 - GTK 3/4 visual settings; personal bookmarks and saved server connections are deliberately excluded
 - `Stylish-Nord-Navy`, `Fluent-green`, `Fluent-green-dark`, and `Nordzy-cursors`
-- tmux config and TPM-managed plugins
+- tmux config and TPM-managed plugins with a matching Nebula status theme
 
 ## Laptop-specific settings
 
@@ -33,6 +35,6 @@ Before your first Hyprland session, check these files against the new hardware:
 - `config/hypr/keybinds.lua` and `config/hypr/power-display-profile.sh` for the brightness device (`amdgpu_bl2`)
 - `config/hypr/keybinds.lua` for application shortcuts (Zen, Spotify, VS Code, Terminator, Slack, WhatsApp)
 
-`install.sh` replaces the `__HOME__` template token in paths, so it supports a different username.
+`install.sh` replaces the `__HOME__` and `__HOSTNAME__` template tokens, so paths and visible labels adapt to the installing user and machine.
 
 After installing, log into Hyprland. Tmux plugins download from GitHub; rerun the installer or press `prefix + I` in tmux if that step was offline.
