@@ -1,0 +1,102 @@
+@media (prefers-color-scheme: light) {
+  /* Base palette */
+  @define-color window_bg_color #DCDCDC; /* light gray */
+  @define-color headerbar_bg_color #322828; /* deep crimson */
+  @define-color sidebar_bg_color #C0C0C0;
+
+  /* Accent system */
+  @define-color accent_color #B22222; /* primary red */
+  @define-color accent_bg_color #FF7F50; /* coral highlight */
+
+  /* Text & borders */
+  @define-color text_color #2B2B2B; /* warm dark gray (better than navy) */
+  @define-color borders_color rgba(178, 34, 34, 0.18); /* subtle red tint */
+
+  /* Backgrounds (avoid blue tint entirely) */
+  @define-color default_bg rgba(255, 235, 235, 0.96);
+
+  /* libadwaita surfaces */
+  @define-color surface_bg_color rgba(240, 240, 240, 0.95);
+  @define-color secondary_bg_color rgba(200, 200, 200, 0.75);
+  @define-color card_bg_color rgba(255, 245, 245, 0.9); /* slight red warmth */
+
+  /* Sidebar / Nautilus */
+  .navigation-sidebar,
+  .nautilus-window .view,
+  .nautilus-window .sidebar-pane,
+  .nautilus-window .sidebar,
+  .nautilus-window .top-bar {
+    background-color: @default_bg;
+  }
+
+  /* Header */
+  headerbar,
+  .titlebar,
+  window.csd headerbar {
+    background-color: @headerbar_bg_color;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: none;
+  }
+
+  /* Menus (glass effect, but warm) */
+  menu,
+  popover > contents {
+    background-color: rgba(51, 51, 51, 0.96);
+    color: @text_color;
+    border: 1px solid rgba(178, 34, 34, 0.15);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Dark red palette */
+  @define-color window_bg_color #333333;
+  @define-color headerbar_bg_color #322828;
+  @define-color sidebar_bg_color rgba(14, 14, 14, 0.96);
+
+  /* Accent system */
+  @define-color accent_color #990000;
+  @define-color accent_bg_color #990000;
+
+  /* Text & borders */
+  @define-color text_color #FFFFFF;
+  @define-color borders_color rgba(145, 142, 142, 0.22);
+
+  /* Main backgrounds */
+  @define-color default_bg rgba(50, 40, 40, 0.90);
+
+  /* libadwaita surfaces */
+  @define-color surface_bg_color rgba(20, 20, 20, 0.95);
+  @define-color secondary_bg_color rgba(50, 40, 40, 0.78);
+  @define-color card_bg_color rgba(100, 40, 40, 0.88);
+
+  /* Optional muted/secondary text */
+  @define-color secondary_text_color #918E8E;
+
+  .navigation-sidebar,
+  .nautilus-window .view,
+  .nautilus-window .sidebar-pane,
+  .nautilus-window .sidebar,
+  .nautilus-window .top-bar {
+    background-color: @default_bg;
+    color: @text_color;
+  }
+
+  headerbar,
+  .titlebar,
+  window.csd headerbar {
+    background-color: @headerbar_bg_color;
+    color: @text_color;
+    border-bottom: 1px solid rgba(145, 142, 142, 0.16);
+    box-shadow: none;
+  }
+
+  /* Dropdown menus / popovers */
+  menu,
+  popover > contents {
+    background-color: rgba(61, 44, 44, 0.96);
+    color: @text_color;
+    border: 1px solid rgba(153, 0, 0, 0.22);
+  }
+}
+@import 'colors.css';

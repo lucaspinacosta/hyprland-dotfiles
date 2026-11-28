@@ -1,0 +1,218 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 0,
+
+  "modules-left": ["group/clock-weather"],
+
+  "modules-center": ["hyprland/workspaces"],
+
+  "modules-right": [
+    "group/system",
+    "tray",
+    "group/audiomic",
+    "battery",
+    "custom/shutdown",
+  ],
+  // "group/media",
+  // "custom/tlp-profile",
+  // "custom/coffee-mode",
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+    },
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "󰍛 {usage}%",
+    "tooltip-format": "CPU usage: {usage}%",
+    "on-click": "terminator -e btop",
+  },
+
+  "memory": {
+    "interval": 2,
+    "format": "󰘚 {percentage}%",
+    "tooltip-format": "Memory: {used:0.1f} GiB / {total:0.1f} GiB ({percentage}%)",
+    "on-click": "terminator -e btop",
+  },
+
+  "disk#root": {
+    "path": "/",
+    "interval": 30,
+    "format": "󰋊 {percentage_used}%",
+    "tooltip-format": "Root: {used} / {total} ({percentage_used}%)",
+    "on-click": "dolphin /",
+  },
+
+  "disk#data": {
+    "path": "/mnt/nvme0n1p1",
+    "interval": 30,
+    "format": "󰋊 {percentage_used}%",
+    "tooltip-format": "Data: {used} / {total} ({percentage_used}%)",
+    "on-click": "dolphin /mnt/nvme0n1p1",
+  },
+
+  "clock": {
+    "interval": 60,
+    "format": "󰃭 {:%d %b |  %H:%M} |",
+    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#e3cfad'><b>{}</b></span>",
+        "weekdays": "<span color='#266210'><b>{}</b></span>",
+        "today": "<span color='#d5bb91'><b><u>{}</u></b></span>",
+      },
+    },
+  },
+
+  "custom/cpu-temperature": {
+    "exec": "~/.config/waybar/temperature.sh cpu",
+    "return-type": "json",
+    "interval": 2,
+  },
+
+  "custom/gpu-temperature": {
+    "exec": "~/.config/waybar/temperature.sh gpu",
+    "return-type": "json",
+    "interval": 2,
+  },
+
+  "custom/media-prev": {
+    "exec": "printf '󰒮'",
+    "exec-if": "~/.config/waybar/media.sh --available",
+    "interval": "once",
+    "on-click": "~/.config/waybar/media.sh previous",
+    "tooltip": false,
+  },
+
+  "custom/media-next": {
+    "exec": "printf '󰒭'",
+    "exec-if": "~/.config/waybar/media.sh --available",
+    "interval": "once",
+    "on-click": "~/.config/waybar/media.sh next",
+    "tooltip": false,
+  },
+
+  "custom/media": {
+    "exec": "~/.config/waybar/media.sh",
+    "exec-if": "~/.config/waybar/media.sh --available",
+    "return-type": "json",
+    "interval": 2,
+    "max-length": 40,
+    "on-click": "~/.config/waybar/media.sh play-pause",
+  },
+
+  "custom/fan": {
+    "exec": "~/.config/waybar/fan.sh",
+    "exec-if": "~/.config/waybar/fan.sh --active",
+    "return-type": "json",
+    "interval": 5,
+  },
+
+  "custom/tlp-profile": {
+    "exec": "~/.config/waybar/tlp-profile.sh",
+    "return-type": "json",
+    "interval": 30,
+  },
+
+  "custom/coffee-mode": {
+    "exec": "~/.config/waybar/coffee-mode.sh --status",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.config/waybar/coffee-mode.sh --toggle",
+  },
+
+  "custom/shutdown": {
+    "exec": "printf '󰐥'",
+    "interval": "once",
+    "tooltip": true,
+    "tooltip-format": "Power off",
+    "on-click": "systemctl poweroff",
+  },
+
+  "group/clock-weather": {
+    "orientation": "horizontal",
+    "modules": ["clock", "custom/weather"],
+  },
+
+  "group/system": {
+    "orientation": "horizontal",
+    "modules": [
+      "memory",
+      "disk#root",
+      "disk#data",
+      "cpu",
+      "custom/cpu-temperature",
+      "custom/gpu-temperature",
+    ],
+  },
+
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": ["custom/media-prev", "custom/media-next", "custom/media"],
+  },
+
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format": "{ifname}\n{ipaddr}",
+  },
+
+  "custom/weather": {
+    "exec": "curl -fsS --max-time 5 'https://wttr.in/?format=%c+%t' || printf 'Weather unavailable'",
+    "interval": 60,
+    "format": "{}",
+    "tooltip": false,
+  },
+
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": " 󰖁",
+    "format-icons": {
+      "default": [" 󰖀", " 󰕾"],
+    },
+    "on-click": "pavucontrol",
+    "scroll-step": 2,
+    "tooltip-format": "Audio: {volume}%",
+    "tooltip-format-muted": "Audio: muted",
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": " 󰍬 {volume}% ",
+    "format-source-muted": "󰍭",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "pavucontrol",
+    "scroll-step": 2,
+    "tooltip-format": "Microphone: {volume}%",
+    "tooltip-format-muted": "Microphone: muted",
+  },
+
+  "group/audiomic": {
+    "orientation": "horizontal",
+    "modules": ["pulseaudio#microphone", "pulseaudio"],
+  },
+
+  "battery": {
+    "format": "{icon}",
+    "tooltip-format-discharging": "{capacity}% - {time} remaining",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+  },
+
+  "tray": {
+    "spacing": 2,
+  },
+}

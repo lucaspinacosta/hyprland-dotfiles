@@ -1,0 +1,37 @@
+# Ikaros Hyprland dotfiles
+
+An Arch Linux snapshot of this Hyprland, Waybar, GTK theme, tmux, and Quickshell setup.
+
+## Install
+
+```bash
+cd ~/hyprland-dotfiles
+./install.sh
+```
+
+The installer installs the required Arch packages and the `hyprmod` AUR package
+(bootstrapping `yay-bin` if necessary), backs up conflicting files to
+`~/.local/share/hyprland-dotfiles-backups/<timestamp>/`, installs the dotfiles,
+visual assets, GTK theme, icons, cursor theme, and tmux plugins.
+
+## Included
+
+- Hyprland configuration managed by `hyprmod`
+- Waybar modules and scripts
+- Ikaros Quickshell dashboard, wallpaper, and lock-screen owl asset
+- GTK 3/4 visual settings; personal bookmarks and saved server connections are deliberately excluded
+- `Stylish-Nord-Navy`, `Fluent-green`, `Fluent-green-dark`, and `Nordzy-cursors`
+- tmux config and TPM-managed plugins
+
+## Laptop-specific settings
+
+Before your first Hyprland session, check these files against the new hardware:
+
+- `config/hypr/monitors.lua` and `config/hypr/hyprland-gui.lua` for outputs, modes, layout, and refresh rate
+- `config/hypr/input.lua` for the integrated keyboard device name/layout
+- `config/hypr/keybinds.lua` and `config/hypr/power-display-profile.sh` for the brightness device (`amdgpu_bl2`)
+- `config/hypr/keybinds.lua` for application shortcuts (Zen, Spotify, VS Code, Terminator, Slack, WhatsApp)
+
+`install.sh` replaces the `__HOME__` template token in paths, so it supports a different username.
+
+After installing, log into Hyprland. Tmux plugins download from GitHub; rerun the installer or press `prefix + I` in tmux if that step was offline.

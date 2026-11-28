@@ -1,0 +1,200 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Terminess Nerd Font";
+    font-size: 12pt;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #e3cfad;
+}
+
+#workspaces {
+    margin: 4px 3px 4px 4px;
+    padding: 0 8px;
+    background: rgba(12, 15, 18, 0.82);
+    border: 1px solid rgba(16, 87, 98, 0.68);
+    border-radius: 14px;
+}
+
+#workspaces button {
+    padding: 0px 6px;
+    min-width: 9px;
+    color: #777872;
+    background: transparent;
+    border-radius: 9px;
+}
+
+#workspaces button.active {
+    color: #105462;
+}
+
+#workspaces button:hover {
+    background: rgba(16, 87, 98, 0.22);
+}
+
+#tray,
+#custom-media,
+#temperature,
+#bluetooth,
+#network,
+#custom-fan,
+#audiomic,
+#custom-tlp-profile,
+#custom-coffee-mode,
+#battery,
+#custom-shutdown {
+    margin: 4px 3px;
+    padding: 0 9px;
+    background: rgba(12, 15, 18, 0.82);
+    border: 1px solid rgba(16, 87, 98, 0.68);
+    border-radius: 14px;
+}
+
+#system {
+    margin: 4px 3px;
+    padding: 0 7px;
+    background: rgba(12, 15, 18, 0.82);
+    border: 1px solid rgba(16, 87, 98, 0.68);
+    border-radius: 14px;
+}
+
+#pulseaudio,
+#pulseaudio.microphone,
+#system #cpu,
+#system #memory,
+#system #disk,
+#system #custom-cpu-temperature,
+#system #custom-gpu-temperature {
+    margin: 0;
+    padding: 0 4px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-size: 12pt;
+}
+
+#system #cpu {
+    color: #105462;
+}
+
+#system #memory {
+    color: #d5bb91;
+}
+
+#system #disk {
+    color: #e3cfad;
+}
+
+#clock-weather {
+    margin: 4px 3px;
+    padding: 0 7px;
+    background: rgba(12, 15, 18, 0.82);
+    border: 1px solid rgba(16, 87, 98, 0.68);
+    border-radius: 14px;
+}
+
+#clock-weather #clock,
+#clock-weather #custom-weather {
+    margin: 0;
+    padding: 0 4px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+#clock-weather #custom-weather {
+    color: #105462;
+}
+
+#media {
+    margin: 4px 3px;
+    padding: 0 9px;
+    background: rgba(12, 15, 18, 0.82);
+    border: 1px solid rgba(16, 87, 98, 0.68);
+    border-radius: 14px;
+}
+
+#media #custom-media,
+#media #custom-media-prev,
+#media #custom-media-next {
+    margin: 0;
+    padding: 0 4px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+#media #custom-media-prev,
+#media #custom-media-next {
+    color: #777872;
+}
+
+#media #custom-media-prev:hover,
+#media #custom-media-next:hover {
+    color: #e3cfad;
+}
+
+#battery {
+    margin-right: 3px;
+}
+
+#custom-shutdown {
+    margin-right: 8px;
+    color: #bd745f;
+}
+
+#custom-tlp-profile.battery {
+    color: #105462;
+}
+
+#custom-tlp-profile.ac {
+    color: #d5bb91;
+}
+
+#custom-tlp-profile.error {
+    color: #bd745f;
+}
+
+#custom-coffee-mode.active {
+    color: #d5bb91;
+}
+
+#custom-coffee-mode.inactive {
+    color: #777872;
+}
+
+#battery.warning {
+    color: #d5bb91;
+}
+
+#battery.critical {
+    color: #bd745f;
+}
+
+#custom-cpu-temperature.temp-1,
+#custom-gpu-temperature.temp-1 {
+    color: #105462;
+}
+
+#custom-cpu-temperature.temp-2,
+#custom-gpu-temperature.temp-2 {
+    color: #487085;
+}
+
+#custom-cpu-temperature.temp-3,
+#custom-gpu-temperature.temp-3 {
+    color: #d5bb91;
+}
+
+#custom-cpu-temperature.temp-4,
+#custom-gpu-temperature.temp-4 {
+    color: #c99b68;
+}
+
+#custom-cpu-temperature.temp-5,
+#custom-gpu-temperature.temp-5 {
+    color: #bd745f;
+}

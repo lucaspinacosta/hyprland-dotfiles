@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+backup_root="$HOME/.local/share/hyprland-dotfiles-backups/$(date +%Y%m%d-%H%M%S)"
+packages=(
+  hyprland waybar quickshell
+  hyprpaper hypridle hyprlock
+  dunst rofi kitty tmux fish dolphin
+  networkmanager network-manager-applet blueman bluez-utils
+  polkit-kde-agent brightnessctl upower
+  pipewire pipewire-pulse wireplumber libpulse
+  playerctl lm_sensors jq tlp python
+  hyprshot wl-clipboard xclip
+  ttf-terminus-nerd git base-devel
+)
+
+if [[ ${EUID:-$(id -u)} -eq 0 ]]; then
+  echo 'Run this installer as your normal user, not root.' >&2
+  exit 1
+fi
+if ! command -v pacman >/dev/null; then
+  echo 'This installer targets Arch Linux because this configuration uses Arch packages.' >&2
+  exit 1
+fi
+
+sudo pacman -S --needed --noconfirm "${packages[@]}"
+
+if command -v yay >/dev/null; then
+  aur_helper=yay
+elif command -v paru >/dev/null; then
+  aur_helper=paru
+else
+  build_dir=$(mktemp -d)
+  git clone https://aur.archlinux.org/yay-bin.git "$build_dir/yay-bin"
+  (cd "$build_dir/yay-bin" && makepkg -si --needed --noconfirm)
+  rm -rf "$build_dir"
+  aur_helper=yay
+fi
+"$aur_helper" -S --needed --noconfirm hyprmod
+
+backup_and_copy() {
+  local source=$1 target=$2
+  if [[ -e $target || -L $target ]]; then
+    local relative=${target#"$HOME"/}
+    mkdir -p "$(dirname "$backup_root/$relative")"
+    mv "$target" "$backup_root/$relative"
+  fi
+  mkdir -p "$(dirname "$target")"
+  cp -a "$source" "$target"
+}
+
+backup_and_copy "$root/config/hypr" "$HOME/.config/hypr"
+backup_and_copy "$root/config/waybar" "$HOME/.config/waybar"
+backup_and_copy "$root/config/quickshell" "$HOME/.config/quickshell"
+backup_and_copy "$root/config/gtk-3.0" "$HOME/.config/gtk-3.0"
+backup_and_copy "$root/config/gtk-4.0" "$HOME/.config/gtk-4.0"
+backup_and_copy "$root/themes/Stylish-Nord-Navy" "$HOME/.themes/Stylish-Nord-Navy"
+backup_and_copy "$root/icons/Fluent-green" "$HOME/.icons/Fluent-green"
+backup_and_copy "$root/icons/Fluent-green-dark" "$HOME/.icons/Fluent-green-dark"
+backup_and_copy "$root/icons/Nordzy-cursors" "$HOME/.icons/Nordzy-cursors"
+backup_and_copy "$root/assets/wallpaper.jpg" "$HOME/.local/share/ikaros/wallpaper.jpg"
+backup_and_copy "$root/assets/owl.png" "$HOME/.local/share/ikaros/owl.png"
+backup_and_copy "$root/tmux.conf" "$HOME/.config/tmux/tmux.conf"
+
+# Hyprpaper and Hyprlock need literal paths; resolve portable template tokens now.
+sed -i "s|__HOME__|$HOME|g" \
+  "$HOME/.config/hypr/hyprpaper.conf" \
+  "$HOME/.config/hypr/hyprlock.conf"
+# HyprMod's Lua command strings also receive a literal path.
+sed -i "s|__HOME__|$HOME|g" "$HOME/.config/hypr/autostart.lua"
+ln -sfn "$HOME/.config/tmux/tmux.conf" "$HOME/.tmux.conf"
+
+if [[ ! -d $HOME/.config/tmux/plugins/tpm/.git ]]; then
+  git clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
+fi
+"$HOME/.config/tmux/plugins/tpm/bin/install_plugins" || \
+  echo 'TMUX plugins were not installed automatically; start tmux and press prefix + I.' >&2
+
+echo "Installed. Existing files, if any, were saved under: $backup_root"
+echo 'Review config/hypr/monitors.lua, hyprland-gui.lua, keybinds.lua, and power-display-profile.sh for this laptop hardware.'

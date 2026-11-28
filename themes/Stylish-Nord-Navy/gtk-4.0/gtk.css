@@ -1,0 +1,132 @@
+@media (prefers-color-scheme: light) {
+  /* Light Blue palette (Light) */
+  @define-color window_bg_color #dff2ff;
+  @define-color headerbar_bg_color #a3d5ff;
+  @define-color sidebar_bg_color #dff2ff;
+
+  @define-color accent_color #6879d0; /* deeper accent for visibility */
+  @define-color accent_bg_color #69c9de; /* softer accent background */
+
+  @define-color text_color #001f3f; /* readable navy text */
+  @define-color borders_color rgba(0, 31, 63, 0.18);
+
+  /* IMPORTANT: in light mode avoid heavy transparency (prevents “invisible apps”) */
+  @define-color default_bg rgba(223, 242, 255, 0.96);
+
+  /* libadwaita surfaces */
+  @define-color surface_bg_color rgba(223, 242, 255, 0.92);
+  @define-color secondary_bg_color rgba(163, 213, 255, 0.70);
+  @define-color card_bg_color rgba(223, 242, 255, 0.88);
+
+  .navigation-sidebar,
+  .nautilus-window .view,
+  .nautilus-window .sidebar-pane,
+  .nautilus-window .sidebar,
+  .nautilus-window .top-bar {
+    background-color: @default_bg;
+  }
+
+  headerbar,
+  .titlebar,
+  window.csd headerbar {
+    background-color: @default_bg;
+    color: @text_color;
+    border-bottom: 1px solid rgba(153, 209, 241, 0.2); /* Glowing edge */
+    box-shadow: none;
+  }
+
+  /* Dropdown menus with glass effect */
+  menu,
+  popover > contents {
+    background-color: rgba(153, 209, 241, 0.95);
+    color: @text_color;
+    border: 1px solid rgba(153, 209, 241, 0.2);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  @import "colors.css";
+  /* Dark Navy-Green palette (Light) */
+  @define-color window_bg_color rgba(0, 50, 0, 0.95);
+  @define-color headerbar_bg_color rgba(2, 44, 17, 0.95); /* muted navy-green */
+  @define-color sidebar_bg_color rgba(2, 44, 17, 0.95);
+
+  @define-color accent_color #64e24b;
+  @define-color accent_bg_color #64e24b;
+
+  @define-color text_color #e3f0ec; /* near-black green-navy */
+  @define-color borders_color rgba(5, 90, 5, 0.18);
+
+  /* IMPORTANT: avoid heavy transparency */
+  @define-color default_bg rgba(0, 50, 0, 0.95);
+
+  /* libadwaita surfaces */
+  @define-color surface_bg_color rgba(7, 37, 16, 0.95);
+  @define-color secondary_bg_color rgba(2, 44, 17, 0.95);
+  @define-color card_bg_color rgba(2, 44, 17, 0.95);
+
+  .navigation-sidebar,
+  .nautilus-window .view,
+  .nautilus-window .sidebar-pane,
+  .nautilus-window .sidebar,
+  .nautilus-window .top-bar {
+    background-color: @sidebar_bg_color;
+  }
+
+  headerbar,
+  .titlebar,
+  window.csd headerbar {
+    background-color: @headerbar_bg_color;
+    color: @text_color;
+    border-bottom: 1px solid rgba(5, 30, 5, 0.95); /* navy-green edge */
+    box-shadow: none;
+  }
+
+  /* Dropdown menus with subtle glass effect */
+  menu,
+  popover > contents {
+    background-color: rgba(1, 10, 1, 0.96);
+    color: @text_color;
+    border: 1px solid rgba(5, 40, 5, 0.9);
+  }
+
+  /* Selection: #E25F4B -> rgba(226, 95, 75, ...) */
+  selection {
+    background-color: rgb(116, 117, 119);
+    color: rgb(19, 19, 19);
+  }
+  /* Specific targeting for file chooser views */
+  .file-chooser .view,
+  .nautilus-window .view,
+  stack {
+    background-color: @window_bg_color;
+  }
+
+  /* Background for the bottom bar where 'XML document' and 'Open' are */
+  headerbar,
+  actionbar,
+  .dialog-action-area {
+    background-color: @headerbar_bg_color;
+  }
+
+  /* Target the bottom bar specifically */
+  .file-chooser .dialog-action-area,
+  .file-chooser actionbar,
+  actionbar > revealer > box {
+    background-color: rgba(0, 10, 0, 0.98); /* Matching #00110b */
+    border-top: 1px solid rgba(0, 60, 32, 0.4); /* Subtle emerald edge */
+  }
+
+  /* Fix the "Open" button and dropdown container background */
+  .file-chooser .dialog-action-area button,
+  .file-chooser actionbar button {
+    background-color: rgba(10, 60, 0, 0.2); /* Deep forest green tint */
+    color: #e6e9f6; /* Foreground color  */
+  }
+
+  /* Match the salmon-red accent for the 'Open' button suggestion */
+  .file-chooser .dialog-action-area button.suggested-action {
+    background-color: #64e24b;
+    color: #000111; /* Background for high contrast  */
+  }
+}
