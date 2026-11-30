@@ -13,20 +13,14 @@ ShellRoot {
     property bool dashboardVisible: true
     property string backend: root.home + "/.config/quickshell/ikaros/backend.py"
     property string home: Quickshell.env("HOME")
-    property bool companionCoding: false
-    property int companionFrame: 0
-    property var companionIdleFrames: ["idle/00_idle_01.png", "idle/01_blink.png", "idle/02_head_tilt.png", "idle/03_idle_return.png"]
-    property var companionCodingFrames: ["coding/00_work_ready.png", "coding/01_typing_01.png", "coding/04_work_return.png"]
     function action(args) { Quickshell.execDetached(args) }
     function value(k) { return data[k] === undefined ? "—" : data[k] }
-    function companionFramePath() {
-        var frames = root.companionCoding ? root.companionCodingFrames : root.companionIdleFrames
-        return frames[root.companionFrame % frames.length]
+    function screenByName(name) {
+        for (var i = 0; i < Quickshell.screens.length; ++i)
+            if (Quickshell.screens[i].name === name) return Quickshell.screens[i]
+        return Quickshell.screens[0]
     }
-    function advanceCompanionFrame() {
-        var frames = root.companionCoding ? root.companionCodingFrames : root.companionIdleFrames
-        root.companionFrame = (root.companionFrame + 1) % frames.length
-    }
+    property var widgetScreen: screenByName("eDP-2")
     SystemClock { id: clock; precision: SystemClock.Seconds }
     Process {
         id: poll
@@ -42,19 +36,6 @@ ShellRoot {
         stdout: StdioCollector { onStreamFinished: root.weather = text.trim() }
     }
     Timer { interval: 900000; running: true; repeat: true; onTriggered: if (!weatherPoll.running) weatherPoll.running = true }
-    Timer {
-        interval: root.companionCoding ? 200 : 250
-        running: true; repeat: true
-        onTriggered: root.advanceCompanionFrame()
-    }
-    Timer {
-        interval: 12000
-        running: true; repeat: true
-        onTriggered: {
-            root.companionCoding = !root.companionCoding
-            root.companionFrame = 0
-        }
-    }
     IpcHandler {
         target: "dashboard"
         function toggle(): void { root.dashboardVisible = !root.dashboardVisible }
@@ -90,6 +71,7 @@ ShellRoot {
         background: Rectangle { radius: 7; color: parent.down ? "#38204f" : "#211b38"; border.color: "#625b80" }
     }
     PanelWindow {
+        screen: root.widgetScreen
         visible: root.desktopVisible
         WlrLayershell.namespace: "ikaros-desktop"
         WlrLayershell.layer: WlrLayer.Bottom
@@ -118,6 +100,7 @@ ShellRoot {
         }
     }
     PanelWindow {
+        screen: root.widgetScreen
         visible: root.dashboardVisible
         WlrLayershell.namespace: "ikaros-dashboard"
         WlrLayershell.layer: WlrLayer.Bottom
@@ -157,11 +140,11 @@ ShellRoot {
                     }
                     Card {
                         heading: "__HOSTNAME__ COMPANION / POWER"
-                        Image {
+                        Companion3D {
                             Layout.alignment: Qt.AlignHCenter
-                            Layout.preferredWidth: 128; Layout.preferredHeight: 128
-                            fillMode: Image.PreserveAspectFit
-                            source: "file://" + root.home + "/.local/share/ikaros/companion/" + root.companionFramePath()
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 180
+                            coding: root.data.coding === true
                         }
                         LabelText { text: "Power profile: " + root.value("tlp") }
                         RowLayout {
