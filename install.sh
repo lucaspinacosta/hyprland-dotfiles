@@ -68,6 +68,7 @@ backup_and_copy "$root/icons/Fluent-green-dark" "$HOME/.icons/Fluent-green-dark"
 backup_and_copy "$root/icons/Nordzy-cursors" "$HOME/.icons/Nordzy-cursors"
 backup_and_copy "$root/assets/wallpaper.jpg" "$HOME/.local/share/ikaros/wallpaper.jpg"
 backup_and_copy "$root/assets/owl.png" "$HOME/.local/share/ikaros/owl.png"
+backup_and_copy "$root/assets/companion" "$HOME/.local/share/ikaros/companion"
 backup_and_copy "$root/tmux.conf" "$HOME/.config/tmux/tmux.conf"
 backup_and_copy "$root/config/tmux-powerline" "$HOME/.config/tmux-powerline"
 

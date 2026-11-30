@@ -18,7 +18,7 @@ visual assets, GTK theme, icons, cursor theme, and tmux plugins.
 
 - Hyprland configuration managed by `hyprmod`
 - Waybar modules and scripts
-- Ikaros Quickshell dashboard, wallpaper, and lock-screen owl asset
+- Ikaros Quickshell dashboard, wallpaper, lock-screen owl asset, and alternating idle/coding companion animation
 - Dunst notification styling and Rofi application launcher styling
 - Kitty with the transparent Nebula palette and Fish as its default shell
 - LazyVim/Neovim and Btop with matching Nebula themes
