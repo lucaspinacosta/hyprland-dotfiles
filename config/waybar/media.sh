@@ -23,10 +23,28 @@ if [ -z "$player" ]; then
     done
 fi
 
-[ -n "$player" ] || exit 1
+if [ -z "$player" ]; then
+    [ "$1" = "--details" ] && printf '{}\n'
+    exit 1
+fi
 
 case "$1" in
     --available) exit 0 ;;
+    --details)
+        status=$(playerctl --player="$player" status 2>/dev/null) || { printf '{}\n'; exit 0; }
+        title=$(playerctl --player="$player" metadata --format '{{title}}' 2>/dev/null)
+        artist=$(playerctl --player="$player" metadata --format '{{artist}}' 2>/dev/null)
+        art=$(playerctl --player="$player" metadata --format '{{mpris:artUrl}}' 2>/dev/null)
+        length=$(playerctl --player="$player" metadata --format '{{mpris:length}}' 2>/dev/null)
+        position=$(playerctl --player="$player" position 2>/dev/null)
+        jq -cn --arg title "$title" --arg artist "$artist" --arg art "$art" \
+            --arg status "$status" --arg length "$length" --arg position "$position" \
+            '{available:true, title:$title, artist:$artist, playing:($status == "Playing"),
+              art:(if $art | test("^https://i\\.scdn\\.co/image/[a-zA-Z0-9]+$") then $art else "" end),
+              duration:(($length | tonumber? // 0) / 1000000 | if . > 0 then . else 0 end),
+              position:($position | tonumber? // 0 | if . > 0 then . else 0 end)}'
+        exit
+        ;;
     previous|next|play-pause)
         exec playerctl --player="$player" "$1"
         ;;

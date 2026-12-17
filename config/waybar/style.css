@@ -8,31 +8,31 @@
 
 window#waybar {
     background: transparent;
-    color: #e3cfad;
+    color: #e9e5f6;
 }
 
 #workspaces {
     margin: 4px 3px 4px 4px;
     padding: 0 8px;
-    background: rgba(12, 15, 18, 0.82);
-    border: 1px solid rgba(16, 87, 98, 0.68);
+    background: rgba(9, 12, 28, 0.82);
+    border: 1px solid rgba(131, 117, 187, 0.68);
     border-radius: 14px;
 }
 
 #workspaces button {
     padding: 0px 6px;
     min-width: 9px;
-    color: #777872;
+    color: #9c9ab4;
     background: transparent;
     border-radius: 9px;
 }
 
 #workspaces button.active {
-    color: #105462;
+    color: #67c8f3;
 }
 
 #workspaces button:hover {
-    background: rgba(16, 87, 98, 0.22);
+    background: rgba(131, 117, 187, 0.22);
 }
 
 #tray,
@@ -48,16 +48,16 @@ window#waybar {
 #custom-shutdown {
     margin: 4px 3px;
     padding: 0 9px;
-    background: rgba(12, 15, 18, 0.82);
-    border: 1px solid rgba(16, 87, 98, 0.68);
+    background: rgba(9, 12, 28, 0.82);
+    border: 1px solid rgba(131, 117, 187, 0.68);
     border-radius: 14px;
 }
 
 #system {
     margin: 4px 3px;
     padding: 0 7px;
-    background: rgba(12, 15, 18, 0.82);
-    border: 1px solid rgba(16, 87, 98, 0.68);
+    background: rgba(9, 12, 28, 0.82);
+    border: 1px solid rgba(131, 117, 187, 0.68);
     border-radius: 14px;
 }
 
@@ -77,22 +77,22 @@ window#waybar {
 }
 
 #system #cpu {
-    color: #105462;
+    color: #67c8f3;
 }
 
 #system #memory {
-    color: #d5bb91;
+    color: #a99af5;
 }
 
 #system #disk {
-    color: #e3cfad;
+    color: #e9e5f6;
 }
 
 #clock-weather {
     margin: 4px 3px;
     padding: 0 7px;
-    background: rgba(12, 15, 18, 0.82);
-    border: 1px solid rgba(16, 87, 98, 0.68);
+    background: rgba(9, 12, 28, 0.82);
+    border: 1px solid rgba(131, 117, 187, 0.68);
     border-radius: 14px;
 }
 
@@ -106,14 +106,14 @@ window#waybar {
 }
 
 #clock-weather #custom-weather {
-    color: #105462;
+    color: #67c8f3;
 }
 
 #media {
     margin: 4px 3px;
     padding: 0 9px;
-    background: rgba(12, 15, 18, 0.82);
-    border: 1px solid rgba(16, 87, 98, 0.68);
+    background: rgba(9, 12, 28, 0.82);
+    border: 1px solid rgba(131, 117, 187, 0.68);
     border-radius: 14px;
 }
 
@@ -129,12 +129,12 @@ window#waybar {
 
 #media #custom-media-prev,
 #media #custom-media-next {
-    color: #777872;
+    color: #9c9ab4;
 }
 
 #media #custom-media-prev:hover,
 #media #custom-media-next:hover {
-    color: #e3cfad;
+    color: #e9e5f6;
 }
 
 #battery {
@@ -143,58 +143,58 @@ window#waybar {
 
 #custom-shutdown {
     margin-right: 8px;
-    color: #bd745f;
+    color: #ff8c91;
 }
 
 #custom-tlp-profile.battery {
-    color: #105462;
+    color: #67c8f3;
 }
 
 #custom-tlp-profile.ac {
-    color: #d5bb91;
+    color: #a99af5;
 }
 
 #custom-tlp-profile.error {
-    color: #bd745f;
+    color: #ff8c91;
 }
 
 #custom-coffee-mode.active {
-    color: #d5bb91;
+    color: #a99af5;
 }
 
 #custom-coffee-mode.inactive {
-    color: #777872;
+    color: #9c9ab4;
 }
 
 #battery.warning {
-    color: #d5bb91;
+    color: #ffad85;
 }
 
 #battery.critical {
-    color: #bd745f;
+    color: #ff8c91;
 }
 
 #custom-cpu-temperature.temp-1,
 #custom-gpu-temperature.temp-1 {
-    color: #105462;
+    color: #67c8f3;
 }
 
 #custom-cpu-temperature.temp-2,
 #custom-gpu-temperature.temp-2 {
-    color: #487085;
+    color: #a99af5;
 }
 
 #custom-cpu-temperature.temp-3,
 #custom-gpu-temperature.temp-3 {
-    color: #d5bb91;
+    color: #bdaaff;
 }
 
 #custom-cpu-temperature.temp-4,
 #custom-gpu-temperature.temp-4 {
-    color: #c99b68;
+    color: #ffad85;
 }
 
 #custom-cpu-temperature.temp-5,
 #custom-gpu-temperature.temp-5 {
-    color: #bd745f;
+    color: #ff8c91;
 }
