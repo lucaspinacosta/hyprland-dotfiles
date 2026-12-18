@@ -14,6 +14,7 @@ packages=(
   pipewire pipewire-pulse wireplumber libpulse
   playerctl lm_sensors jq tlp python
   hyprshot wl-clipboard xclip
+  breeze-gtk gsettings-desktop-schemas dconf
   ttf-terminus-nerd git base-devel
 )
 
@@ -60,9 +61,17 @@ backup_and_copy "$root/config/rofi" "$HOME/.config/rofi"
 backup_and_copy "$root/config/kitty" "$HOME/.config/kitty"
 backup_and_copy "$root/config/nvim" "$HOME/.config/nvim"
 backup_and_copy "$root/config/btop" "$HOME/.config/btop"
+backup_and_copy "$root/config/graphite.css" "$HOME/.config/graphite.css"
 backup_and_copy "$root/config/gtk-3.0" "$HOME/.config/gtk-3.0"
 backup_and_copy "$root/config/gtk-4.0" "$HOME/.config/gtk-4.0"
-backup_and_copy "$root/themes/Stylish-Nord-Navy" "$HOME/.themes/Stylish-Nord-Navy"
+gsettings set org.gnome.desktop.interface gtk-theme Breeze
+gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+xsettings="$HOME/.config/xsettingsd/xsettingsd.conf"
+if [[ -f $xsettings ]]; then
+  mkdir -p "$backup_root/.config/xsettingsd"
+  cp "$xsettings" "$backup_root/.config/xsettingsd/"
+  sed -i 's/^Net\/ThemeName .*/Net\/ThemeName "Breeze"/' "$xsettings"
+fi
 backup_and_copy "$root/icons/Fluent-green" "$HOME/.icons/Fluent-green"
 backup_and_copy "$root/icons/Fluent-green-dark" "$HOME/.icons/Fluent-green-dark"
 backup_and_copy "$root/icons/Nordzy-cursors" "$HOME/.icons/Nordzy-cursors"

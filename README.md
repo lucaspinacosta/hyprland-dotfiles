@@ -22,7 +22,7 @@ visual assets, GTK theme, icons, cursor theme, and tmux plugins.
 - Dunst notification styling and Rofi application launcher styling
 - Kitty with the transparent Nebula palette and Fish as its default shell
 - LazyVim/Neovim and Btop with matching Nebula themes
-- GTK 3/4 visual settings; personal bookmarks and saved server connections are deliberately excluded
+- GTK 3/4 and Libadwaita use the graphite, sand, and teal palette in `config/graphite.css` with Breeze GTK. Personal bookmarks and saved server connections are deliberately excluded.
 - `Stylish-Nord-Navy`, `Fluent-green`, `Fluent-green-dark`, and `Nordzy-cursors`
 - tmux config and TPM-managed plugins with a matching Nebula status theme
 
